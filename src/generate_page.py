@@ -57,7 +57,7 @@ def build_website():
 
     <div class="card">
         <h2>1. 做了什麼</h2>
-        <p>本專案使用 Python（uv）串接 OpenAI API，利用 <strong>Structured Outputs（結構化輸出）</strong> 技術，自動解析非結構化的客戶來信，精準輸出信件分類、緊急程度、重點摘要與建議回覆草稿。</p>
+        <p>本專案使用 Python（uv）串接 Google Gemini API，利用 <strong>Structured Outputs（結構化輸出）</strong> 技術，自動解析非結構化的客戶來信，精準輸出信件分類、緊急程度、重點摘要與建議回覆草稿。</p>
     </div>
 
     <div class="card">
@@ -68,7 +68,7 @@ cd my-llm-hw
 uv sync
 
 # 2. 建立 .env 檔案並填入你的金鑰
-echo "OPENAI_API_KEY=你的API金鑰" > .env
+echo "GEMINI_API_KEY=你的API金鑰" > .env
 
 # 3. 執行主程式查看結構化輸出
 uv run python src/main.py</code></pre>
@@ -82,8 +82,8 @@ uv run python src/main.py</code></pre>
     <div class="card">
         <h2>4. AI 使用說明</h2>
         <ul>
-            <li><strong>使用的 AI 工具：</strong> Gemini / ChatGPT 輔助撰寫程式架構與除錯。</li>
-            <li><strong>應用位置：</strong> 協助設計 Pydantic <code>EmailAnalysis</code> 資料模型、OpenAI 結構化輸出呼叫邏輯，以及 GitHub Actions 自動部署腳本。</li>
+            <li><strong>使用的 AI 工具：</strong> Gemini 輔助撰寫程式架構與除錯。</li>
+            <li><strong>應用位置：</strong> 協助設計 Pydantic <code>EmailAnalysis</code> 資料模型、Google Gemini 結構化輸出呼叫邏輯，以及 GitHub Actions 自動部署腳本。</li>
             <li><strong>人工修改與驗證：</strong> 補齊獨立可執行的 <code>src/main.py</code> 與 <code>src/generate_page.py</code>，設定 GitHub Repository Secrets 保護 API 金鑰，並實際驗證終端機執行與網頁部署結果無誤。</li>
         </ul>
     </div>
