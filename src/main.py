@@ -1,8 +1,9 @@
 import os
 from typing import Literal
 from dotenv import load_dotenv
+from google import genai
+from google.genai import types
 from pydantic import BaseModel, Field
-from openai import OpenAI
 
 load_dotenv()
 
@@ -17,28 +18,26 @@ class EmailAnalysis(BaseModel):
 
 
 def analyze_email(email_content: str) -> EmailAnalysis:
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
-        raise ValueError("找不到 OPENAI_API_KEY，請確認已設定 .env 或環境變數！")
+        raise ValueError("找不到 GEMINI_API_KEY，請確認已設定 .env 或環境變數！")
 
-    client = OpenAI(api_key=api_key)
-    response = client.beta.chat.completions.parse(
-        model="gpt-4o-mini",
-        messages=[
-            {
-                "role": "system",
-                "content": "你是一位專業客服 AI 助理，請解析客戶來信並給出分類、緊急程度、摘要與建議回覆。",
-            },
-            {"role": "user", "content": email_content},
-        ],
-        response_format=EmailAnalysis,
+    client = genai.Client(api_key=api_key)
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=email_content,
+        config=types.GenerateContentConfig(
+            system_instruction="你是一位專業客服 AI 助理，請解析客戶來信並給出分類、緊急程度、摘要與建議回覆。",
+            response_mime_type="application/json",
+            response_schema=EmailAnalysis,
+        ),
     )
-    return response.choices[0].message.parsed
+    return EmailAnalysis.model_validate_json(response.text)
 
 
 if __name__ == "__main__":
     sample_email = "你好，我昨天購買了你們的軟體，但今天登入時一直顯示錯誤代碼 500，請儘速幫我處理，謝謝！"
-    print("正在呼叫 LLM 分析客服信件...")
+    print("正在呼叫 Gemini LLM 分析客服信件...")
     result = analyze_email(sample_email)
     print("\n=== AI 結構化輸出結果 ===")
     print(result.model_dump_json(indent=2))
