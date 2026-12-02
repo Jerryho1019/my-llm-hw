@@ -24,7 +24,7 @@ def analyze_email(email_content: str) -> EmailAnalysis:
 
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=email_content,
         config=types.GenerateContentConfig(
             system_instruction="你是一位專業客服 AI 助理，請解析客戶來信並給出分類、緊急程度、摘要與建議回覆。",
